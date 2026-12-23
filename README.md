@@ -1,11 +1,26 @@
-<div align="center">
+# Ammar Fasih Hanif & Adina Jujara — Wedding Invitations (3 Independent Editions)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This repository contains **three completely independent, standalone wedding invitation web apps** plus a clean selector hub at the root URL:
 
-  <h1>Built with AI Studio</h2>
+| Edition | URL Path | Style & Interactive Opening |
+| --- | --- | --- |
+| **Selector Hub** | `/` | Overview gallery with direct links and copy-link buttons for all 3 cards |
+| **Sage & Cream** | `/sage/` | Botanical olive-branch stationery, parting cream curtains, heart scratch-off date reveal, dark espresso countdown card, 3:4 portrait gallery |
+| **Royal Velvet Curtain** | `/curtain/` | Deep burgundy/navy palace theme, swipe-apart pleated velvet stage curtains, falling rose petals, pull-the-tassel date reveal |
+| **Royal 3D Hardcover Book** | `/book/` | Gold-foil velvet hardcover book with 3D cover-hinge turn, gilded pages, falling rose petals, pull-the-tassel date reveal |
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Hosting All 3 Editions on GitHub Pages
+A ready-to-use GitHub Actions workflow is included at `.github/workflows/pages.yml`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Push this project to your GitHub repository.
+2. In GitHub, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Once the workflow completes, all pages are live at:
+   - `https://<your-username>.github.io/<repo-name>/`
+   - `https://<your-username>.github.io/<repo-name>/sage/`
+   - `https://<your-username>.github.io/<repo-name>/curtain/`
+   - `https://<your-username>.github.io/<repo-name>/book/`
 
-</div>
+## Customizing Details
+- **Sage & Cream edition:** Edit the top `CONFIG` object in `src/App.tsx`.
+- **Royal Curtain & 3D Book editions:** Edit the top `ROYAL_CONFIG` object in `src/editions/royal/config.ts`.

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-velvet-950: #0c0407;
+  --color-velvet-900: #16070d;
+  --color-velvet-800: #240b15;
+  --color-burgundy-700: #4c1122;
+  --color-burgundy-600: #66172d;
+  --color-navy-950: #080d1a;
+  --color-navy-900: #0e1629;
+  --color-gold-200: #f6e4b8;
+  --color-gold-300: #ebd091;
+  --color-gold-400: #d6ad60;
+  --color-gold-500: #b8893a;
+  --color-ivory-100: #fbf4e6;
+  --color-ivory-300: #d8c8ad;
+  --color-ivory-400: #b9a487;
+  --color-parchment: #f5e9d3;
+  --color-parchment-ink: #2c1018;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0c0407;
+    color: #fbf4e6;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #0c0407;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #c69745 0%,
+    #f6e4b8 28%,
+    #d6ad60 48%,
+    #fff3cf 60%,
+    #b8893a 80%,
+    #ebd091 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7.5s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 3D Hardcover Velvet Book */
+.book-stage { perspective: 1800px; }
+.book-3d { transform-style: preserve-3d; }
+.book-cover-velvet {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(168, 42, 72, 0.34), transparent 55%),
+    radial-gradient(ellipse at 72% 82%, rgba(214, 173, 96, 0.14), transparent 50%),
+    linear-gradient(155deg, #4b0d20 0%, #340815 48%, #1d040c 100%);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.book-cover-back {
+  background:
+    linear-gradient(90deg, rgba(16, 4, 8, 0.25) 0%, transparent 14%),
+    linear-gradient(180deg, #ede0c5 0%, #f5ebd6 50%, #e7d6b7 100%);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+.book-spine {
+  background:
+    repeating-linear-gradient(180deg, rgba(214, 173, 96, 0.22) 0px, rgba(214, 173, 96, 0.22) 1px, transparent 1px, transparent 28px),
+    linear-gradient(90deg, #1b040b 0%, #4b0d20 42%, #2b0612 78%, #120207 100%);
+}
+.book-page-edges {
+  background: repeating-linear-gradient(90deg, #d8c298 0px, #f3e6cb 1.5px, #cdb17d 3px);
+}
+.book-flyleaf {
+  background:
+    linear-gradient(90deg, rgba(64, 24, 30, 0.2) 0%, rgba(64, 24, 30, 0.05) 6%, transparent 16%),
+    radial-gradient(ellipse at 50% 45%, #fbf3e2 0%, #f0e1c4 100%);
+}
+@keyframes foilSweep {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-22deg); opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { transform: translate3d(180%, 0, 0) skewX(-22deg); opacity: 0; }
+}
+.foil-sweep { animation: foilSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Heavy pleated stage velvet curtains */
+.stage-curtain-left {
+  background:
+    repeating-linear-gradient(90deg, rgba(14, 2, 7, 0.72) 0px, rgba(104, 18, 42, 0.48) 18px, rgba(164, 34, 62, 0.18) 34px, rgba(68, 10, 26, 0.62) 50px, rgba(14, 2, 7, 0.76) 64px),
+    radial-gradient(ellipse at 100% 42%, rgba(235, 192, 110, 0.2), transparent 58%),
+    linear-gradient(180deg, #1d040c 0%, #4d0d20 38%, #5e1127 62%, #21050d 100%);
+  transform-origin: left center;
+  will-change: transform;
+}
+.stage-curtain-right {
+  background:
+    repeating-linear-gradient(90deg, rgba(14, 2, 7, 0.76) 0px, rgba(68, 10, 26, 0.62) 14px, rgba(164, 34, 62, 0.18) 30px, rgba(104, 18, 42, 0.48) 46px, rgba(14, 2, 7, 0.72) 64px),
+    radial-gradient(ellipse at 0% 42%, rgba(235, 192, 110, 0.2), transparent 58%),
+    linear-gradient(180deg, #1d040c 0%, #4d0d20 38%, #5e1127 62%, #21050d 100%);
+  transform-origin: right center;
+  will-change: transform;
+}
+.stage-valance {
+  background:
+    repeating-linear-gradient(90deg, rgba(16, 3, 8, 0.55) 0px, rgba(128, 26, 52, 0.32) 22px, rgba(16, 3, 8, 0.55) 44px),
+    linear-gradient(180deg, #21050e 0%, #4e0f22 72%, #310814 100%);
+}
+.valance-fringe {
+  background: repeating-linear-gradient(90deg, #ebd091 0px, #b58434 2px, transparent 2px, transparent 6px);
+}
+
+@keyframes tasselSway {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.2deg); }
+}
+.tassel-sway { transform-origin: top center; animation: tasselSway 4.2s ease-in-out infinite; will-change: transform; }
+
+@keyframes revealPop {
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.reveal-pop { animation: revealPop 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes diyaFlicker {
+  0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
+  28% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.06); }
+  52% { opacity: 0.68; transform: translate3d(0.5px, 0, 0) scale(0.95); }
+  76% { opacity: 0.94; transform: translate3d(-0.5px, -1px, 0) scale(1.03); }
+}
+.diya-flame { animation: diyaFlicker 3.2s ease-in-out infinite; will-change: transform, opacity; }
+
+@keyframes fairyGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+.fairy-bulb { animation: fairyGlow var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite; will-change: transform, opacity; }
+
+.reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 680ms cubic-bezier(0.16, 1, 0.3, 1), transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-card.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 173, 96, 0.38) 25%, rgba(246, 228, 184, 0.72) 50%, rgba(214, 173, 96, 0.38) 75%, transparent 100%);
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+.seal-halo { animation: sealPulse 3.6s ease-in-out infinite; }
+
+@keyframes gentleBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+.scroll-cue { animation: gentleBob 2.4s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer, .diya-flame, .fairy-bulb, .seal-halo, .scroll-cue, .tassel-sway, .foil-sweep { animation: none !important; }
+  .reveal-card { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-sage: #7d8f7b;
+  --color-sage-deep: #5f715e;
+  --color-sage-soft: #e9efe6;
+  --color-cream: #f5efe4;
+  --color-parchment: #fbf7f0;
+  --color-linen: #ede4d3;
+  --color-blush: #f4eae6;
+  --color-brass: #b89b5e;
+  --color-brass-deep: #967a3f;
+  --color-ink: #232623;
+  --color-ink-muted: #555b53;
+  --color-espresso: #1e1f1d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5efe4;
+    color: #232623;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: #f5efe4;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle cotton-paper grain texture for warm cream stationery */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(35, 38, 35, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(184, 155, 94, 0.028) 1px, transparent 0);
+  background-size: 26px 26px, 37px 37px;
+  background-position: 0 0, 13px 17px;
+}
+
+/* Soft cream pleated curtain panels */
+.cream-curtain-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(95, 113, 94, 0.08) 0px,
+      rgba(255, 252, 246, 0.55) 26px,
+      rgba(218, 206, 186, 0.42) 52px,
+      rgba(251, 247, 240, 0.5) 78px
+    ),
+    linear-gradient(180deg, #faf5eb 0%, #f1e9da 62%, #e8dfd0 100%);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.cream-curtain-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(251, 247, 240, 0.5) 0px,
+      rgba(218, 206, 186, 0.42) 26px,
+      rgba(255, 252, 246, 0.55) 52px,
+      rgba(95, 113, 94, 0.08) 78px
+    ),
+    linear-gradient(180deg, #faf5eb 0%, #f1e9da 62%, #e8dfd0 100%);
+  transform-origin: right center;
+  will-change: transform;
+}
+
+/* Gentle scroll reveal */
+.editorial-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle crest breathe */
+@keyframes crestBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+.crest-ring {
+  animation: crestBreathe 3.8s ease-in-out infinite;
+}
+
+@keyframes floatCue {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.float-cue {
+  animation: floatCue 2.6s ease-in-out infinite;
+}
+
+@keyframes keepFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.keepsake-reveal {
+  animation: keepFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal swipe decks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crest-ring,
+  .float-cue,
+  .keepsake-reveal {
+    animation: none !important;
+  }
+
+  .editorial-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
